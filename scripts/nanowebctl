@@ -1,0 +1,54 @@
+#!/bin/sh
+set -eu
+[ "$(id -u)" -eq 0 ] || { echo "请以 root 运行" >&2; exit 1; }
+[ -r /etc/nanoweb/launch.env ] || { echo "NanoWeb 尚未安装" >&2; exit 1; }
+. /etc/nanoweb/launch.env
+cd /opt/nanoweb
+svc(){
+  name=nanoweb; [ "$1" = web ] || name=nanoweb-edge
+  case "$MANAGER" in
+    systemd) systemctl "$2" "$name";;
+    openrc) rc-service "$name" "$2";;
+    legacy) /opt/nanoweb/scripts/legacy-service.sh "$1" "$2";;
+    *) return 2;;
+  esac
+}
+case "${1:-help}" in
+ start) svc web start; if [ "$CF_PORT" -gt 0 ]; then svc edge start; fi;;
+ stop) if [ "$CF_PORT" -gt 0 ]; then svc edge stop || :; fi; svc web stop; rm -f /run/nanoweb-edge.pid;;
+ restart) "$0" stop; "$0" start;;
+ status) rc=0; svc web status || rc=1; if [ "$CF_PORT" -gt 0 ]; then svc edge status || rc=1; fi; exit "$rc";;
+ urls) exec "$PYTHON" scripts/diagnose.py urls;;
+ doctor) shift; exec "$PYTHON" scripts/diagnose.py doctor "$@";;
+ logs)
+   if [ "$MANAGER" = systemd ]; then journalctl -u nanoweb -n 60 --no-pager || :; fi
+   for f in /var/log/nanoweb/web.log /var/log/nanoweb/edge.log; do [ ! -f "$f" ] || { echo "== $f =="; tail -n 60 "$f"; }; done
+   ;;
+ reset-password)
+   case "${2:-}" in viewer|admin) ;; *) echo "nanowebctl reset-password viewer|admin"; exit 2;; esac
+   "$0" stop
+   if ! "$PYTHON" scripts/diagnose.py reset "$2"; then "$0" start; exit 1; fi
+   "$0" start
+   ;;
+ uninstall)
+   [ "${2:-}" = --yes ] || { echo "nanowebctl uninstall --yes（保留配置、TLS、密码摘要；删除程序和服务）"; exit 2; }
+   "$0" stop
+   case "$MANAGER" in
+     systemd) systemctl disable nanoweb nanoweb-edge >/dev/null 2>&1 || :; rm -f /etc/systemd/system/nanoweb.service /etc/systemd/system/nanoweb-edge.service; systemctl daemon-reload;;
+     openrc) rc-update del nanoweb default || :; rc-update del nanoweb-edge default || :; rm -f /etc/init.d/nanoweb /etc/init.d/nanoweb-edge;;
+     legacy)
+       if command -v update-rc.d >/dev/null 2>&1; then update-rc.d -f nanoweb remove || :; fi
+       if command -v chkconfig >/dev/null 2>&1; then chkconfig --del nanoweb || :; fi
+       if command -v crontab >/dev/null 2>&1 && crontab -l >/dev/null 2>&1; then
+         t=$(mktemp); (crontab -l || :) | grep -v '# nanoweb-managed$' >"$t" || :; crontab "$t"; rm -f "$t"
+       fi
+       rm -f /etc/init.d/nanoweb
+       ;;
+   esac
+   cd /
+   rm -rf /opt/nanoweb
+   rm -f /usr/local/bin/nanowebctl
+   echo "已卸载程序，保留 /etc/nanoweb、/var/lib/nanoweb 和日志。"
+   ;;
+ *) echo 'nanowebctl start | stop | restart | status | urls | doctor | logs | reset-password viewer|admin | uninstall --yes';;
+esac
