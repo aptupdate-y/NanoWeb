@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+vendor/
+dist/
+*.pem
+*.key
+*.log
+runtime.json
+settings.json
+*.tgz
