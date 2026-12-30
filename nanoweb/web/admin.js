@@ -34,7 +34,9 @@ function preview(){
   $('preview-brand').textContent=$('brand').value;
   $('preview-title').textContent=$('title').value;
   $('preview-subtitle').textContent=$('subtitle').value;
-  $('preview-mark').style.background=$('accent').value;
+  $('preview-mark').style.color=$('preview-button').style.background=$('accent').value;
+  $('preview-title').hidden=$('title').value==='想去哪里？';
+  $('preview-subtitle').hidden=$('subtitle').value==='输入网址或搜索词，使用你的私人浏览器。';
 }
 function fmtBytes(v){let n=Number(v)||0,i=0;const units=['B','KiB','MiB','GiB','TiB'];while(n>=1024&&i<4){n/=1024;i++}return n.toFixed(i?1:0)+' '+units[i]}
 async function status(){

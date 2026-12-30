@@ -3,9 +3,15 @@ export async function landing(){
   if(!pending) pending=fetch('/api/landing',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('设置读取失败');return r.json()});
   return pending;
 }
+const prompts={
+ title:'想去哪里？', subtitle:'输入网址或搜索词，使用你的私人浏览器。',
+ login_title:'私人浏览器', login_subtitle:'请输入访问密码以继续。'
+};
 export function paint(cfg){
   for(const node of document.querySelectorAll('[data-field]')){
-    const value=cfg[node.dataset.field];
+    const k=node.dataset.field;
+    const value=k==='region'&&(!cfg[k]||cfg[k]==='NAT · 私人节点')?'线路':cfg[k];
+    if(k in prompts)node.hidden=!value||value===prompts[k];
     if(typeof value==='string')node.textContent=value;
   }
   if(/^#[0-9a-f]{6}$/i.test(cfg.accent||'')){

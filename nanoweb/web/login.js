@@ -2,7 +2,7 @@ import { landing, paint } from '/landing.js';
 const $=id=>document.getElementById(id), pw=$('pw'), enc=new TextEncoder();
 const hex=x=>Array.from(new Uint8Array(x),v=>v.toString(16).padStart(2,'0')).join('');
 landing().then(paint).catch(()=>{});
-$('show').onclick=()=>{pw.type=pw.type==='password'?'text':'password';$('show').textContent=pw.type==='password'?'显示':'隐藏'};
+$('show').onclick=()=>{pw.type=pw.type==='password'?'text':'password';$('show').setAttribute('aria-label',pw.type==='password'?'显示密码':'隐藏密码')};
 $('unlock').onsubmit=async e=>{
   e.preventDefault();if($('enter').disabled)return;
   $('enter').disabled=true;$('msg').textContent='正在验证…';
