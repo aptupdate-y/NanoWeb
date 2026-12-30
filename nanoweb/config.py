@@ -20,7 +20,7 @@ DEFAULTS = {
     "login_subtitle": "请输入访问密码以继续。",
     "footer": "仅限受邀用户 · 请勿在代理网页输入敏感信息",
     "region": "NAT · 私人节点",
-    "accent": "#65dfbb",
+    "accent": "#174cdc",
     "home_url": "",
     "shortcuts": [
         {"label": "YouTube", "url": "https://www.youtube.com/"},
