@@ -186,3 +186,37 @@ footer a:hover{color:var(--blue)}
 .mini span{padding:10px 15px;color:white}
 @media(max-width:780px){.admin-grid{grid-template-columns:100%;gap:35px}.stats{display:grid;grid-template-columns:1fr 1fr}.dashboard{margin:10px auto 0}.fields{grid-template-columns:100%}.preview .skyline{max-width:270px}}
 @media(max-width:520px){.shortcut-row{grid-template-columns:1fr auto;gap:2px}.shortcut-row input[type=url]{grid-column:1/-1;grid-row:2}.shortcut-row{margin-bottom:14px}.location span{max-width:19vw}.brand{font-size:21px}}
+
+/* Site controls */
+#shield{color:var(--blue);flex:none;position:relative}
+#shield.sh-off{color:var(--muted)}
+#shield.sh-off .tick{display:none}
+#shieldMenu{width:min(360px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 30px);padding:0 21px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:7px;overflow:auto;overscroll-behavior:contain;font-size:15px;text-align:left;line-height:1.45}
+#shieldMenu::backdrop{background:rgb(14 28 51 / .24)}
+#shieldMenu button{padding:0;font:inherit;line-height:1.45;gap:7px;cursor:pointer;min-height:34px;background:none;color:var(--blue);border:0}
+#shieldMenu .sh-head,#shFoot,#shRows button,#shActions,.sh-pair{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#shieldMenu .sh-head{padding:13px 0 11px;border-bottom:1px solid var(--line);color:var(--blue)}
+#shieldMenu .sh-head strong{font-weight:620;font-size:17px;flex:1;min-width:0;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#shieldMenu #shClose{width:34px;color:var(--muted);margin-right:-8px}
+#shRows{padding:8px 0}
+#shRows button{width:100%;text-align:left;padding:9px 0;color:var(--ink);min-height:43px}
+#shRows small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+#shRows i{display:block;flex:none;border-radius:12px;width:35px;height:21px;padding:3px;background:#8995a8}
+#shRows i:before{content:"";display:block;width:15px;height:15px;background:white;border-radius:50%}
+#shRows [aria-checked=true] i{background:var(--blue)}
+#shRows [aria-checked=true] i:before{margin-left:14px}
+#shActions:not(:empty){border-top:1px solid var(--line);gap:8px;padding:6px 0;font-size:14px}
+#shFoot{padding:9px 0 13px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+#shFoot button,#shMenu .sh-pair button,.sh-pair button{flex:none}
+#shDetails{font-size:13px;color:var(--muted)}
+#shDetails details{padding:0;border-top:1px solid var(--line);font-size:13px}
+#shDetails summary{padding:11px 0;color:var(--ink);cursor:pointer;font-weight:500}
+#shDetails .sh-pair span{overflow-wrap:anywhere}
+#shDetails .sh-pair:last-child{margin-bottom:7px}
+#shWarning{color:#983914;font-size:13px;padding-bottom:13px}
+@media(max-width:380px){#shieldMenu{padding:0 16px}#shieldMenu #shFoot{font-size:12px}}
+#view{position:relative}
+#shPicker{position:absolute;inset:0;z-index:9;cursor:crosshair;outline:none;touch-action:none;overflow:hidden}
+#shPicker div{position:absolute;pointer-events:none;background:rgb(23 76 220 / .14);outline:2px solid var(--blue);outline-offset:-2px}
+.active #msg{pointer-events:none}
+@media(max-width:380px){.active .nav .icon{width:32px}.active #switcher{font-size:12px;padding-inline:3px}}
